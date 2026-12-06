@@ -9,15 +9,15 @@ public class Main {
     static void main() {
         ApplicationContext context = new AnnotationConfigApplicationContext("salokh.dev");
 
-        Task task = context.getBean(Task.class);
-        Task task2 = (Task) context.getBean("main-task");
-        TaskManager taskManager = (TaskManager) context.getBean("taskManager");
+        Task mainTask = (Task) context.getBean("main-task");
+        Task notMainTask = (Task) context.getBean("not-main-task");
+//
+//        System.out.println(task);
+//        System.out.println(task2);
+//        System.out.println(task == task2);
 
-        System.out.println(task);
-        System.out.println(task2);
-        System.out.println(task == task2);
-
-        taskManager.print(task);
+         TaskManager taskManager = (TaskManager) context.getBean("taskManager");
+         taskManager.printTask();
 
     }
 }
