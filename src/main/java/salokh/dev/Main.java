@@ -10,7 +10,7 @@ public class Main {
         ApplicationContext context = new AnnotationConfigApplicationContext("salokh.dev");
 
         Task mainTask = (Task) context.getBean("main-task");
-        Task notMainTask = (Task) context.getBean("not-main-task");
+//        Task notMainTask = (Task) context.getBean("not-main-task");
 //
 //        System.out.println(task);
 //        System.out.println(task2);
