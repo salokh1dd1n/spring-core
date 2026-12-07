@@ -1,24 +1,22 @@
 package salokh.dev;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
+import java.util.concurrent.ThreadLocalRandom;
+
+@Component
+@Scope("prototype")
 public class Task {
     private final String name;
     private final Long duration;
-    private TaskManager taskManager;
 
-    public Task(TaskManager taskManager) {
+    public Task() {
         this.name = "task";
         this.duration = 60L;
-        this.taskManager = taskManager;
+        System.out.println("call task contructor");
     }
 
-//    @Autowired
-//    public void setTaskManager(TaskManager taskManager) {
-//        this.taskManager = taskManager;
-//    }
 
     @Override
     public String toString() {
