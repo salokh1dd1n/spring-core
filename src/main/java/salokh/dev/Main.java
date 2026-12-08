@@ -14,11 +14,8 @@ public class Main {
          TaskManager taskManager = (TaskManager) context.getBean("taskManager");
          taskManager.printTask();
 
-        TaskExecuter taskExecuter = context.getBean(TaskExecuter.class);
-        taskExecuter.execute();
-
-        TaskManager taskManager2 = context.getBean(TaskManager.class);
-        taskManager2.printTask();
+        var properties = context.getBean(TaskProperties.class);
+        System.out.println(properties);
 
         context.close();
     }
