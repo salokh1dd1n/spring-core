@@ -8,7 +8,9 @@ public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(name = "student_name", unique = true, nullable = false)
     private String name;
+    @Column(name = "student_age")
     private Integer age;
 
     public Student(String name, Integer age) {
@@ -42,5 +44,14 @@ public class Student {
 
     public Integer getAge() {
         return age;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", age=" + age +
+                '}';
     }
 }
