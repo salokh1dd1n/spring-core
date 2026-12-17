@@ -12,7 +12,7 @@ public class Main {
         Session session = sessionFactory.openSession();
 
         Student student1 = new Student("Sancho", 22);
-        Student student2 = new Student("Vasok", 18);
+        Student student2 = new Student("Vasok1", 18);
 
         session.beginTransaction();
         session.persist(student1);
