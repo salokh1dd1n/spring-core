@@ -16,22 +16,19 @@ public class TaskManager {
         this.task = task;
     }
 
-    @PostConstruct
-    public void postConstruct(){
-        System.out.println("taskManager post construct");
-    }
+//    @PostConstruct
+//    public void postConstruct(){
+//        System.out.println("taskManager post construct");
+//    }
 
-    @PreDestroy
-    public void preDestroy(){
-        System.out.println("taskManger pre destroy");
-    }
+//    @PreDestroy
+//    public void preDestroy(){
+//        System.out.println("taskManger pre destroy");
+//    }
 
-    public void printTask(){
-        if (task == null){
-            System.out.println("No current task");
-        }
-        else {
+    public Integer printTask(){
         System.out.println("Current task " + task.toString());
-        }
+        throw new RuntimeException("Exception in printTask");
+//        return task.getDuration();
     }
 }

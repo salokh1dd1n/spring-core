@@ -19,17 +19,17 @@ public class Task {
     ) {
         this.name = name;
         this.duration = duration;
-        System.out.println("call task contructor");
+//        System.out.println("call task contructor");
     }
 
     @PostConstruct
     public void postConstruct(){
-        System.out.println("task post constructor");
+//        System.out.println("task post constructor");
     }
 
     @PreDestroy
     public void preDestroy(){
-        System.out.println("task pre destroy");
+//        System.out.println("task pre destroy");
     }
 
 
