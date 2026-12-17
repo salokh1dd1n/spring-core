@@ -5,6 +5,7 @@ import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
+import salokh.dev.aop.Loggable;
 
 @Component
 public class TaskManager {
@@ -26,9 +27,11 @@ public class TaskManager {
 //        System.out.println("taskManger pre destroy");
 //    }
 
+
+    @Loggable(times = 3)
     public Integer printTask(){
         System.out.println("Current task " + task.toString());
-        throw new RuntimeException("Exception in printTask");
-//        return task.getDuration();
+//        throw new RuntimeException("Exception in printTask");
+        return task.getDuration();
     }
 }

@@ -2,6 +2,7 @@ package salokh.dev;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import salokh.dev.aop.Loggable;
 
 @Component
 public class TaskExecuter {
@@ -12,6 +13,7 @@ public class TaskExecuter {
         this.task = task;
     }
 
+    @Loggable(value = "ERROR", times = 10)
     public void execute() {
         System.out.printf(
                 "Executing task '%s' (duration: %d seconds)%n",
