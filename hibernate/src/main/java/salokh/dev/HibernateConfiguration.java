@@ -2,9 +2,11 @@ package salokh.dev;
 
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+@ComponentScan("salokh.dev")
 public class HibernateConfiguration {
     @Bean
     public SessionFactory sessionFactory() {
