@@ -12,14 +12,24 @@ public class Student {
     private String name;
     @Column(name = "student_age")
     private Integer age;
+    @OneToOne(mappedBy = "student", cascade = CascadeType.REMOVE)
+    private Profile profile;
+
+    public Student() {
+
+    }
 
     public Student(String name, Integer age) {
         this.name = name;
         this.age = age;
     }
 
-    public Student() {
+    public Profile getProfile() {
+        return profile;
+    }
 
+    public void setProfile(Profile profile) {
+        this.profile = profile;
     }
 
     public void setName(String name) {

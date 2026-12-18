@@ -2,6 +2,7 @@ package salokh.dev.service;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.stereotype.Service;
 import salokh.dev.Student;
 
@@ -16,25 +17,44 @@ public class StudentService {
         this.sessionFactory = sessionFactory;
     }
 
-    public Student saveStudent(Student student){
-        Session session = sessionFactory.openSession();
-        session.beginTransaction();
-        session.persist(student);
-        session.getTransaction().commit();
-        session.close();
+    public Student saveStudent(Student student) {
+        Transaction transaction = null;
+        try (Session session = sessionFactory.openSession()) {
+            transaction = session.getTransaction();
+            transaction.begin();
 
-        return student;
+            session.persist(student);
+
+            session.getTransaction().commit();
+            return student;
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            throw e;
+        }
+
     }
 
-    public void deleteStudent(Long id){
-        Session session = sessionFactory.openSession();
-        session.beginTransaction();
-        Student studentForDelete = session.get(Student.class, id);
-        session.remove(studentForDelete);
-        session.close();
+    public void deleteStudent(Long id) {
+        Transaction transaction = null;
+        try (Session session = sessionFactory.openSession()) {
+            transaction = session.getTransaction();
+            transaction.begin();
+
+            Student studentForDelete = session.get(Student.class, id);
+            session.remove(studentForDelete);
+
+            session.getTransaction().commit();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            throw e;
+        }
     }
 
-    public Student getById(Long id){
+    public Student getById(Long id) {
         Session session = sessionFactory.openSession();
         session.beginTransaction();
         Student student = session.get(Student.class, id);
@@ -43,7 +63,7 @@ public class StudentService {
         return student;
     }
 
-    public List<Student> findAll(){
+    public List<Student> findAll() {
         Session session = sessionFactory.openSession();
         List<Student> allStudent = session
                 .createQuery("SELECT s FROM Student s", Student.class)
@@ -53,7 +73,7 @@ public class StudentService {
         return allStudent;
     }
 
-    public Student updateStudent(Student student){
+    public Student updateStudent(Student student) {
         Session session = sessionFactory.openSession();
         session.beginTransaction();
         student = session.merge(student);
